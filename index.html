@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Phản Xạ Cầu Lông</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Phản Xạ">
+<meta name="theme-color" content="#0A2620">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="flash-overlay"></div>
+<div id="modal-backdrop" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title"></div>
+    <input type="text" id="modal-input" class="modal-input" style="display:none;">
+    <div class="modal-actions">
+      <button id="modal-cancel" class="modal-btn modal-btn-secondary">Huỷ</button>
+      <button id="modal-ok" class="modal-btn modal-btn-primary">Đồng ý</button>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Badminton Toolkit</div>
+    <h1 id="app-title">PHẢN XẠ CẦU LÔNG</h1>
+    <div class="app-version" id="app-version"></div>
+  </header>
+
+  <div class="top-tabs" id="top-tabs">
+    <button class="active" data-view="reflex">Phản Xạ</button>
+    <button data-view="counter">Đếm Số Lần</button>
+  </div>
+
+  <div id="view-reflex">
+  <div class="readout" id="readout"><span id="readout-text">SẴN SÀNG</span></div>
+
+  <div class="status">
+    <span>Lần: <b id="stat-count">0</b></span>
+    <span>Thời gian: <b id="stat-time">00:00</b></span>
+  </div>
+
+  <div class="panel">
+    <div>
+      <span class="row-label">Ngôn ngữ phát âm</span>
+      <select id="lang-select"></select>
+    </div>
+
+    <div>
+      <span class="row-label">Giọng đọc</span>
+      <select id="voice-select"></select>
+      <div class="note" id="voice-note"></div>
+    </div>
+
+    <div>
+      <span class="row-label">Chiêu / hướng sử dụng &amp; thứ tự</span>
+      <div class="bulk-actions">
+        <button id="bulk-select-all" class="bulk-btn">Chọn tất cả</button>
+        <button id="bulk-deselect-all" class="bulk-btn">Bỏ chọn tất cả</button>
+        <button id="bulk-delete-custom" class="bulk-btn bulk-btn-danger">Xoá chiêu tự thêm</button>
+      </div>
+      <div class="dir-list" id="dir-list"></div>
+    </div>
+
+    <div>
+      <span class="row-label">Kiểu ra hướng</span>
+      <div class="segmented" id="order-seg">
+        <button class="active" data-order="random">Ngẫu nhiên</button>
+        <button data-order="sequence">Theo thứ tự</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="row-label">Chế độ kết thúc</span>
+      <div class="segmented" id="mode-seg">
+        <button class="active" data-mode="count">Theo số lần</button>
+        <button data-mode="time">Theo thời gian</button>
+      </div>
+    </div>
+
+    <div id="mode-count-block">
+      <span class="row-label">Số lần</span>
+      <div class="num-row">
+        <button data-target="rounds" data-delta="-5">−</button>
+        <input type="number" id="rounds" value="20" min="1">
+        <button data-target="rounds" data-delta="5">+</button>
+      </div>
+    </div>
+
+    <div id="mode-time-block" style="display:none;">
+      <span class="row-label">Số phút</span>
+      <div class="num-row">
+        <button data-target="minutes" data-delta="-1">−</button>
+        <input type="number" id="minutes" value="3" min="1">
+        <button data-target="minutes" data-delta="1">+</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="row-label">Tốc độ</span>
+      <input type="range" id="speed" min="1" max="14" value="5">
+      <div class="speed-labels"><span>Chậm</span><span id="speed-val">Vừa</span><span>Cực nhanh</span></div>
+    </div>
+
+    <div class="toggles">
+      <div class="toggle on" id="toggle-voice"><span class="dot"></span>Giọng nói</div>
+      <div class="toggle on" id="toggle-light"><span class="dot"></span>Đèn màn hình</div>
+    </div>
+  </div>
+
+  <button class="start-btn" id="start-btn">BẮT ĐẦU</button>
+  <div class="hint" id="hint">Cần bật ít nhất một trong: Giọng nói / Đèn màn hình</div>
+  </div>
+
+  <div id="view-counter" style="display:none;">
+    <div class="chip-row" id="counter-chips"></div>
+
+    <div class="set-progress" id="set-progress">Set <span id="set-current">1</span> / <span id="set-total">3</span></div>
+
+    <div class="counter-display">
+      <div class="counter-label" id="counter-label">Vung vợt thuận</div>
+      <div class="counter-number" id="counter-number">0</div>
+      <div class="counter-target" id="counter-target-note">/ 20 lần</div>
+    </div>
+
+    <div class="rest-banner" id="rest-banner" style="display:none;">
+      Đang nghỉ… <span id="rest-remaining">30</span>s
+    </div>
+
+    <button class="start-btn" id="counter-auto-btn">BẮT ĐẦU</button>
+
+    <div class="counter-controls" style="margin-top:12px;">
+      <button id="counter-minus">−1</button>
+      <button id="counter-reset">Đặt lại</button>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div>
+        <span class="row-label">Thiết lập theo Set</span>
+        <div class="set-config-grid">
+          <div>
+            <span class="row-label-sm">Số set</span>
+            <div class="num-row">
+              <button data-target="set-total-input" data-delta="-1">−</button>
+              <input type="number" id="set-total-input" value="3" min="1">
+              <button data-target="set-total-input" data-delta="1">+</button>
+            </div>
+          </div>
+          <div>
+            <span class="row-label-sm">Số lần / set</span>
+            <div class="num-row">
+              <button data-target="set-reps-input" data-delta="-5">−</button>
+              <input type="number" id="set-reps-input" value="20" min="1">
+              <button data-target="set-reps-input" data-delta="5">+</button>
+            </div>
+          </div>
+          <div>
+            <span class="row-label-sm">Nghỉ giữa set (giây)</span>
+            <div class="num-row">
+              <button data-target="set-rest-input" data-delta="-5">−</button>
+              <input type="number" id="set-rest-input" value="20" min="0">
+              <button data-target="set-rest-input" data-delta="5">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="row-label">Nhịp độ</span>
+        <input type="range" id="counter-speed" min="1" max="14" value="6">
+        <div class="speed-labels"><span>Chậm</span><span id="counter-speed-val">Vừa</span><span>Nhanh</span></div>
+      </div>
+
+      <div>
+        <span class="row-label">Ngôn ngữ đếm số</span>
+        <select id="counter-lang-select"></select>
+      </div>
+
+      <div class="toggles">
+        <div class="toggle on" id="toggle-counter-voice"><span class="dot"></span>Đọc số</div>
+        <div class="toggle on" id="toggle-counter-vibrate"><span class="dot"></span>Rung khi đếm</div>
+      </div>
+      <div class="note">Rung chỉ hoạt động trên Android; iPhone/Safari không hỗ trợ rung từ web. Sau khi hoàn thành đủ số set, bộ đếm sẽ tự quay lại Set 1 / 0 lần, sẵn sàng cho lượt tập kế tiếp.</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
